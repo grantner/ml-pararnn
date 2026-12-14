@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["pararnn"]
+packages = ["pararnn", "pararnn.rnn_cell", "pararnn.parallel_reduction", "pararnn.utils"]
 
 [tool.setuptools.dynamic]
 version = {attr = "pararnn.__version__"}
