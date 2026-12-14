@@ -77,50 +77,50 @@
 // Diagonal Jacobian ***************************************************************************************************
 template<typename scalar_t>
 constexpr unsigned int dtype2chunkSizeDiag = 0;         // constexpr *must* have an init. I'm putting a bad number, so that hopefully it will fail immediately if something goes wrong - although good luck debugging!
-template<> constexpr unsigned int dtype2chunkSizeDiag<double>        = 4;      // >= 8  spills
-template<> constexpr unsigned int dtype2chunkSizeDiag<float>         = 2;      // >= 32 spills
-template<> constexpr unsigned int dtype2chunkSizeDiag<at::Half>      = 4;      // >= 32 spills
-template<> constexpr unsigned int dtype2chunkSizeDiag<at::BFloat16>  = 4;      // >= 32 spills
-template<> constexpr unsigned int dtype2chunkSizeDiag<__half>        = dtype2chunkSizeDiag<at::Half>;
-template<> constexpr unsigned int dtype2chunkSizeDiag<__nv_bfloat16> = dtype2chunkSizeDiag<at::BFloat16>;
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<double>        = 4;      // >= 8  spills
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<float>         = 2;      // >= 32 spills
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<at::Half>      = 4;      // >= 32 spills
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<at::BFloat16>  = 4;      // >= 32 spills
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<__half>        = dtype2chunkSizeDiag<at::Half>;
+template<> inline constexpr unsigned int dtype2chunkSizeDiag<__nv_bfloat16> = dtype2chunkSizeDiag<at::BFloat16>;
 
 // Block-diagonal Jacobian *********************************************************************************************
 template< const int num_hidden_vars, typename scalar_t>
 constexpr unsigned int dtype2chunkSizeBlockDiag = 0;    // constexpr *must* have an init. I'm putting a bad number, so that hopefully it will fail immediately if something goes wrong - although good luck debugging!
 // 2x2 block diag
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,double>        = 2;   // >= 4  spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,float>         = 2;   // >= 8  spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,at::Half>      = 2;   // >= 16 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,at::BFloat16>  = 2;   // >= 16 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,__half>        = dtype2chunkSizeBlockDiag<2,at::Half>;
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<2,__nv_bfloat16> = dtype2chunkSizeBlockDiag<2,at::BFloat16>;
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,double>        = 2;   // >= 4  spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,float>         = 2;   // >= 8  spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,at::Half>      = 2;   // >= 16 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,at::BFloat16>  = 2;   // >= 16 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,__half>        = dtype2chunkSizeBlockDiag<2,at::Half>;
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<2,__nv_bfloat16> = dtype2chunkSizeBlockDiag<2,at::BFloat16>;
 // 3x3 block diag
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,double>        = 1;    // >= 2 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,float>         = 2;    // >= 4 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,at::Half>      = 2;    // >= 8 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,at::BFloat16>  = 2;    // >= 4 spills
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,__half>        = dtype2chunkSizeBlockDiag<3,at::Half>;
-template<> constexpr unsigned int dtype2chunkSizeBlockDiag<3,__nv_bfloat16> = dtype2chunkSizeBlockDiag<3,at::BFloat16>;
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,double>        = 1;    // >= 2 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,float>         = 2;    // >= 4 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,at::Half>      = 2;    // >= 8 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,at::BFloat16>  = 2;    // >= 4 spills
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,__half>        = dtype2chunkSizeBlockDiag<3,at::Half>;
+template<> inline constexpr unsigned int dtype2chunkSizeBlockDiag<3,__nv_bfloat16> = dtype2chunkSizeBlockDiag<3,at::BFloat16>;
 
 // GRU *****************************************************************************************************************
 template<typename scalar_t>
 constexpr unsigned int dtype2chunkSizeGRU = 0;         // constexpr *must* have an init. I'm putting a bad number, so that hopefully it will fail immediately if something goes wrong - although good luck debugging!
-template<> constexpr unsigned int dtype2chunkSizeGRU<double>        = 1;            // >= 1 spills!!!
-template<> constexpr unsigned int dtype2chunkSizeGRU<float>         = 4;            // >= 8 spills
-template<> constexpr unsigned int dtype2chunkSizeGRU<at::Half>      = 4;            // >= 8 spills
-template<> constexpr unsigned int dtype2chunkSizeGRU<at::BFloat16>  = 4;            // >= 8 spills
-template<> constexpr unsigned int dtype2chunkSizeGRU<__half>        = dtype2chunkSizeGRU<at::Half>;
-template<> constexpr unsigned int dtype2chunkSizeGRU<__nv_bfloat16> = dtype2chunkSizeGRU<at::BFloat16>;
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<double>        = 1;            // >= 1 spills!!!
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<float>         = 4;            // >= 8 spills
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<at::Half>      = 4;            // >= 8 spills
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<at::BFloat16>  = 4;            // >= 8 spills
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<__half>        = dtype2chunkSizeGRU<at::Half>;
+template<> inline constexpr unsigned int dtype2chunkSizeGRU<__nv_bfloat16> = dtype2chunkSizeGRU<at::BFloat16>;
 
 // LSTM_CIFG ***********************************************************************************************************
 template< typename scalar_t >
 constexpr unsigned int dtype2chunkSizeLSTMCIFG = 0;         // constexpr *must* have an init. I'm putting a bad number, so that hopefully it will fail immediately if something goes wrong - although good luck debugging!
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<double>        = 1;       // >= 2  spills
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<float>         = 1;       // >= 8  spills
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<at::Half>      = 4;       // >= 8  spills
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<at::BFloat16>  = 8;       // >= 16 spills
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<__half>        = dtype2chunkSizeLSTMCIFG<at::Half>;
-template<> constexpr unsigned int dtype2chunkSizeLSTMCIFG<__nv_bfloat16> = dtype2chunkSizeLSTMCIFG<at::BFloat16>;
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<double>        = 1;       // >= 2  spills
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<float>         = 1;       // >= 8  spills
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<at::Half>      = 4;       // >= 8  spills
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<at::BFloat16>  = 8;       // >= 16 spills
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<__half>        = dtype2chunkSizeLSTMCIFG<at::Half>;
+template<> inline constexpr unsigned int dtype2chunkSizeLSTMCIFG<__nv_bfloat16> = dtype2chunkSizeLSTMCIFG<at::BFloat16>;
 
 //*/
 
